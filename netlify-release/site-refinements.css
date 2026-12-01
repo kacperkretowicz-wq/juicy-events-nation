@@ -82,20 +82,25 @@
   }
 
   .expertise.is-scroll .expertise-item__head {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr) auto;
+    position: relative;
+    display: block;
+  }
+
+  .expertise.is-scroll .expertise-item__index {
+    display: block;
+    margin-bottom: .3rem;
   }
 
   .expertise.is-scroll .expertise-item__head h3 {
-    grid-column: 1 / -1;
-    grid-row: 2;
+    display: block;
     padding-right: 0;
     overflow-wrap: anywhere;
   }
 
   .expertise.is-scroll .expertise-item__arrow {
-    grid-column: 2;
-    grid-row: 1;
+    position: absolute;
+    inset-block-start: .35rem;
+    inset-inline-end: 0;
   }
 }
 
