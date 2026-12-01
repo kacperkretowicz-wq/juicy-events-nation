@@ -56,8 +56,8 @@
     <link rel="modulepreload" crossorigin href="/assets/float-cta-8a977faa.js">
     <link rel="modulepreload" crossorigin href="/assets/project-slideshow-Bn57oUxR.js">
     <link rel="stylesheet" crossorigin href="/assets/float-cta-T8Y6NMRF.css">
-    <link rel="stylesheet" href="/site-refinements.css?v=mono-logos-4">
-    <script type="module" src="/site-refinements.js?v=showreels-2"></script>
+    <link rel="stylesheet" href="/site-refinements.css?v=round2">
+    <script type="module" src="/site-refinements.js?v=round2"></script>
   </head>
 
   <body>
@@ -95,7 +95,7 @@
       <button class="mega-menu__close" type="button" data-menu-close aria-label="Zamknij menu">Zamknij</button>
       <div class="mega-menu__grid">
         <ul class="mega-menu__list">
-          <li><a href="#realizacje" data-menu-close>Realizacje</a></li>
+          <li><a href="/realizacje" data-menu-close>Realizacje</a></li>
           <li><a href="#agencja" data-menu-close>Agencja</a></li>
           <li><a href="#kompetencje" data-menu-close>Kompetencje</a></li>
           <li><a href="#zespol" data-menu-close>Zespół</a></li>
@@ -131,16 +131,26 @@
               <div class="agency__media-inner" data-agency-media-inner>
                 <!-- Wyciszone tło startuje od 23,5 s. Kliknięcie uruchamia pełny showreel z dźwiękiem od początku. -->
                 <video
-                  src="/media/hero-loop.mp4"
+                  data-hero-loop="/media/hero-loop.mp4"
+                  data-hero-loop-mobile="/media/hero-loop-mobile.mp4"
                   data-film-src="/media/hero-film.mp4"
+                  data-film-src-mobile="/media/hero-film-mobile.mp4"
                   poster="/media/hero-film-poster.jpg"
                   autoplay
                   muted
                   playsinline
                   loop
-                  preload="auto"
+                  preload="metadata"
                   data-agency-video
                 ></video>
+                <script>
+                  (function (video) {
+                    // Telefon / tablet dostaje lżejszą pętlę 720p i lżejszy film; desktop zostaje przy pełnej jakości.
+                    var mobile = window.matchMedia('(max-width: 820px), (hover: none) and (pointer: coarse)').matches;
+                    if (mobile) video.setAttribute('data-film-src', video.getAttribute('data-film-src-mobile'));
+                    video.setAttribute('src', video.getAttribute(mobile ? 'data-hero-loop-mobile' : 'data-hero-loop'));
+                  })(document.currentScript.previousElementSibling);
+                </script>
                 <div class="agency__veil" aria-hidden="true"></div>
               </div>
               <div class="agency__edge" data-agency-edge aria-hidden="true"></div>
@@ -211,9 +221,9 @@
         </div>
         <div class="clients__wrap" data-marquee data-marquee-steady data-marquee-speed="45">
           <ul class="clients__track" data-marquee-track>
-            <li class="clients__item"><img src="/media/clients/deere.svg" alt="John Deere" width="192" height="36" decoding="async" /></li>
-            <li class="clients__item"><img src="/media/clients/wadowscy-volvo.svg" alt="Wadowscy Volvo" width="1266" height="98" decoding="async" /></li>
-            <li class="clients__item"><img src="/media/clients/multichem.svg" alt="Multichem" width="594" height="192" decoding="async" /></li>
+            <li class="clients__item"><img loading="lazy" src="/media/clients/deere.svg" alt="John Deere" width="192" height="36" decoding="async" /></li>
+            <li class="clients__item"><img loading="lazy" src="/media/clients/wadowscy-volvo.svg" alt="Wadowscy Volvo" width="1266" height="98" decoding="async" /></li>
+            <li class="clients__item"><img loading="lazy" src="/media/clients/multichem.svg" alt="Multichem" width="594" height="192" decoding="async" /></li>
           </ul>
         </div>
       </section>
@@ -244,8 +254,7 @@
                 src="/media/praca-loop.mp4"
                 data-work-film="/media/praca-film.mp4"
                 poster="/media/praca-loop-poster.jpg"
-                preload="metadata"
-                autoplay
+                preload="none"
                 muted
                 loop
                 playsinline
@@ -274,7 +283,7 @@
 
         <div class="projects__grid" data-projects>
           <article class="project-card" data-project>
-            <a class="project-card__link" href="realizacje-signature-qrowd.html">
+            <a class='project-card__link' href='/realizacje-signature-qrowd'>
               <span class="project-card__media">
                 <img class="project-card__cover" decoding="async" width="1067" height="1600" src="/media/realizacje/signature-qrowd/cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
@@ -288,7 +297,7 @@
           </article>
 
           <article class="project-card" data-project>
-            <a class="project-card__link" href="realizacje-versaile.html">
+            <a class='project-card__link' href='/realizacje-versaile'>
               <span class="project-card__media">
                 <img class="project-card__cover" decoding="async" width="1600" height="1067" src="/media/realizacje/versaile/cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
@@ -302,7 +311,7 @@
           </article>
 
           <article class="project-card" data-project>
-            <a class="project-card__link" href="realizacje-caravans-salon.html">
+            <a class='project-card__link' href='/realizacje-caravans-salon'>
               <span class="project-card__media">
                 <img class="project-card__cover" decoding="async" width="901" height="1600" src="/media/realizacje/caravans-salon/cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
@@ -316,12 +325,11 @@
           </article>
 
           <article class="project-card" data-project>
-            <a class="project-card__link" href="realizacje-volvo.html">
+            <a class='project-card__link' href='/realizacje-volvo'>
               <span class="project-card__media">
                 <img class="project-card__cover" decoding="async" width="1290" height="860" src="/media/realizacje/volvo/es90-cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
                   <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1290" height="860" src="/media/realizacje/volvo/es90-01.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1290" height="860" src="/media/realizacje/volvo/es90-02.jpg" alt="" loading="lazy" /></span>
                   <span class="peek-slide" data-peek-slide><img decoding="async" width="1290" height="860" src="/media/realizacje/volvo/es90-03.jpg" alt="" loading="lazy" /></span>
                 </span>
               </span>
@@ -330,7 +338,7 @@
           </article>
 
           <article class="project-card" data-project>
-            <a class="project-card__link" href="realizacje-multichem.html">
+            <a class='project-card__link' href='/realizacje-multichem'>
               <span class="project-card__media">
                 <img class="project-card__cover" decoding="async" width="1600" height="1067" src="/media/realizacje/multichem/m30-cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
@@ -344,7 +352,7 @@
           </article>
 
           <article class="project-card" data-project>
-            <a class="project-card__link" href="realizacje-oriental-odyssey.html">
+            <a class='project-card__link' href='/realizacje-oriental-odyssey'>
               <span class="project-card__media">
                 <img class="project-card__cover" decoding="async" width="1600" height="1066" src="/media/realizacje/oriental-odyssey/cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
@@ -358,7 +366,7 @@
           </article>
 
           <article class="project-card" data-project>
-            <a class="project-card__link" href="realizacje-best-driver.html">
+            <a class='project-card__link' href='/realizacje-best-driver'>
               <span class="project-card__media">
                 <img class="project-card__cover" decoding="async" width="1280" height="853" src="/media/realizacje/best-driver/12.webp" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
@@ -373,7 +381,7 @@
           </article>
 
           <article class="project-card" data-project>
-            <a class="project-card__link" href="realizacje-grupa-lion.html">
+            <a class='project-card__link' href='/realizacje-grupa-lion'>
               <span class="project-card__media">
                 <img class="project-card__cover" decoding="async" width="1600" height="1067" src="/media/realizacje/grupa-lion/cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
@@ -388,7 +396,7 @@
         </div>
 
         <div class="projects__more">
-          <a class="link-arrow projects__all" href="realizacje.html">Wszystkie realizacje</a>
+          <a class='link-arrow projects__all' href='/realizacje'>Wszystkie realizacje</a>
         </div>
       </section>
 
@@ -533,13 +541,10 @@
         </div>
 
         <ul class="crew">
-          <li class="crew-card crew-card--paper crew-card--owner" data-team-card>
+          <li class="crew-card crew-card--paper" data-team-card>
             <div class="crew-card__top">
               <h3 class="crew-card__name">Kajetan Vincent Nawrocki</h3>
-              <p class="crew-card__role">
-                <span class="crew-card__role-kicker">Owner</span>
-                <span class="crew-card__role-detail">Head of Creative &amp; Production</span>
-              </p>
+              <p class="crew-card__role">Head of Creative &amp; Production</p>
             </div>
             <div class="crew-card__bottom">
               <div class="crew-card__contact">
@@ -561,6 +566,7 @@
             <div class="crew-card__bottom">
               <div class="crew-card__contact">
                 <a href="mailto:kontakt@juicyevents.pl">kontakt@juicyevents.pl</a>
+                <a href="tel:+48572946585">+48 572 946 585</a>
               </div>
               <span class="crew-card__sign" aria-hidden="true"></span>
             </div>
@@ -573,18 +579,20 @@
             <div class="crew-card__bottom">
               <div class="crew-card__contact">
                 <a href="mailto:wokoniewska@juicyevents.pl">wokoniewska@juicyevents.pl</a>
+                <span class="crew-card__contact-empty" aria-hidden="true">&nbsp;</span>
               </div>
               <span class="crew-card__sign" aria-hidden="true"></span>
             </div>
           </li>
           <li class="crew-card crew-card--red" data-team-card>
             <div class="crew-card__top">
-              <h3 class="crew-card__name">Jakub Gral</h3>
+              <h3 class="crew-card__name">Zespół kreatywny</h3>
               <p class="crew-card__role">Marketing</p>
             </div>
             <div class="crew-card__bottom">
               <div class="crew-card__contact">
                 <a href="mailto:marketing@juicyevents.pl">marketing@juicyevents.pl</a>
+                <span class="crew-card__contact-empty" aria-hidden="true">&nbsp;</span>
               </div>
               <span class="crew-card__sign" aria-hidden="true"></span>
             </div>
@@ -614,7 +622,7 @@
       <div class="site-footer__inner">
         <div class="site-footer__row">
           <nav class="site-footer__nav" aria-label="Nawigacja">
-            <a href="/#realizacje">Realizacje</a>
+            <a href="/realizacje">Realizacje</a>
             <a href="/#agencja">Agencja</a>
             <a href="/#kompetencje">Kompetencje</a>
             <a href="/#zespol">Zespół</a>
@@ -629,7 +637,7 @@
           </div>
           <div class="site-footer__links">
             <span>© <span data-year></span> JUICY EVENTS</span>
-            <a class="site-footer__link" href="/polityka-prywatnosci.html">Polityka prywatności</a>
+            <a class='site-footer__link' href='/polityka-prywatnosci'>Polityka prywatności</a>
             <a class="site-footer__link" href="#top">Na górę ↑</a>
           </div>
         </div>
@@ -668,12 +676,12 @@
       </span>
     </button>
 
-        <a class="float-cta" href="/#kompetencje" data-float-cta aria-label="Przejdź do oferty">
+        <a class="float-cta" href="#kontakt" data-float-cta aria-label="Napisz do nas">
       <svg class="float-cta__ring" viewBox="0 0 100 100" aria-hidden="true">
         <defs>
           <path id="float-cta-path" d="M50,50 m-37,0 a37,37 0 1,1 74,0 a37,37 0 1,1 -74,0" />
         </defs>
-        <text><textPath href="#float-cta-path" textLength="232" lengthAdjust="spacingAndGlyphs">Zobacz co robimy · Zobacz co robimy · Zobacz co robimy ·</textPath></text>
+        <text><textPath href="#float-cta-path" textLength="229" lengthAdjust="spacing">Napisz do nas · Napisz do nas · Napisz do nas ·</textPath></text>
       </svg>
       <span class="float-cta__arrow" aria-hidden="true">
         <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
