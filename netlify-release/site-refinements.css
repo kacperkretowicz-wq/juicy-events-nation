@@ -217,6 +217,11 @@ iframe#nl-badge-frame {
 }
 
 @media (max-width: 820px) {
+  .gallery-hero > .eyebrow {
+    position: relative;
+    inset-block-end: .5rem;
+  }
+
   .gallery-hero + .projects {
     margin-top: 0;
     padding-block-start: clamp(8.5rem, 27vw, 11rem);
