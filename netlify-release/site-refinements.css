@@ -211,6 +211,11 @@ section[id] {
   transition: none;
 }
 
+/* Netlify embeds this fixed frame over the contact button and footer. */
+iframe#nl-badge-frame {
+  display: none !important;
+}
+
 @media (max-width: 820px) {
   .gallery-hero + .projects {
     margin-top: 0;
