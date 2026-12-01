@@ -1,6 +1,6 @@
 import { initAgencyMotion } from "./agency-motion-da8d6229d9.js";
 import { prepareHomepageMedia, playReelFromBeginning } from "./homepage-media-03245e86.js";
-import{l as O,g as d,S as A,s as R,p as I,i as F,w as $,a as W,b as D,c as U,d as G,e as N,f as V,h as X,j as Y,k as J,m as K,n as Q,o as Z,q as ee,r as te}from"./float-cta-2420258d5e.js";import{i as ne,a as oe}from"./project-slideshow-Bn57oUxR.js";
+import{l as O,g as d,S as A,s as R,p as I,i as F,w as $,a as W,b as D,c as U,d as G,e as N,f as V,h as X,j as Y,k as J,m as K,n as Q,o as Z,q as ee,r as te}from"./float-522abb4cf6.js";import{i as ne,a as oe}from"./project-slideshow-Bn57oUxR.js";
 // 01 (napis „Premiera Volvo ES90”) i 10 (tabliczka z tekstem) mają typografię w kadrze — poza losowaniem.
 const introExcluded = new Set([1, 10]);
 const introPaths = Array.from({length: 17}, (_, index) => index + 1)
