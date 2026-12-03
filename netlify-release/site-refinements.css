@@ -121,11 +121,15 @@
   pointer-events: none;
 }
 
-/* Kółko CTA: chowane tylko przy drugim showreelu (.is-away).
-   opacity/pointer-events jako fallback dla przeglądarek bez właściwości `translate` (starsze iOS). */
+.float-cta {
+  animation: none;
+  transform: none;
+}
+
 .float-cta.is-away {
   opacity: 0;
   pointer-events: none;
+  translate: none;
 }
 
 /* Mobile / reduced motion: nagłówki bez podziału i animacji linii (JS ich nie dzieli — to siatka bezpieczeństwa) */
@@ -182,6 +186,29 @@
 .mission {
   height: 240vh;
   height: calc(140svh + 100lvh);
+  background: var(--dark);
+}
+
+/* Reserve the same vertical overscan above and below the moving image. */
+.mission__bg > img {
+  position: absolute;
+  inset: -13% 0 auto;
+  margin: 0;
+}
+
+/* End the fade before the browser toolbar can crop it; continue in the next section's color. */
+@supports (height: 100svh) {
+  .mission__bg::after {
+    background: linear-gradient(
+      180deg,
+      var(--cream) 0,
+      color-mix(in srgb, var(--cream) 94%, transparent) 11svh,
+      rgba(210, 207, 199, .72) 26svh,
+      rgba(145, 143, 138, .58) 46svh,
+      rgba(40, 38, 36, .8) 72svh,
+      var(--dark) 100svh
+    );
+  }
 }
 
 @media (max-width: 620px) {
@@ -200,15 +227,6 @@
    --je-header-h ustawia site-refinements.js (rzeczywista wysokość nagłówka); fallback ≈ nagłówek mobilny. */
 section[id] {
   scroll-margin-top: var(--je-header-h, 4.6rem);
-}
-
-/* [5] Kółko CTA nie zasłania linków w stopce (chowane, gdy stopka jest w widoku; poza tym widoczne wszędzie). */
-.float-cta.is-over-footer,
-.float-cta.is-over-heading {
-  opacity: 0;
-  visibility: hidden;
-  pointer-events: none;
-  transition: none;
 }
 
 /* Netlify embeds this fixed frame over the contact button and footer. */
