@@ -365,3 +365,16 @@ iframe#nl-badge-frame {
     padding-bottom: max(clamp(1.25rem, 3vw, 2.75rem), env(safe-area-inset-bottom, 0px));
   }
 }
+
+/* ================================================================ Runda 4 (2026-12-21) */
+
+/* [Pasek grafiki pod „Nie kopiujemy cudzych wzorców…” na telefonie]
+   Zdjęcie paralaksy jest o 26% wyższe od ramki, a GSAP przesuwa je transformacją 3D (osobna warstwa GPU).
+   iOS Safari nie przycina takiej warstwy samym overflow:hidden w rodzicu sticky, więc dolny zapas zdjęcia
+   (bez ciemnego gradientu) wystawał pod sekcję misji jako pasek nad „Jeden kierunek, wiele dyscyplin”.
+   clip-path przycina także warstwy GPU, więc ramka trzyma zdjęcie w środku na każdym silniku. */
+[data-parallax-media],
+.mission__pin {
+  -webkit-clip-path: inset(0);
+  clip-path: inset(0);
+}

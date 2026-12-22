@@ -52,11 +52,11 @@
       ]
     }
     </script>
-    <script type="module" crossorigin src="/assets/main-9af2f894f1.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/float-522abb4cf6.js">
+    <script type="module" crossorigin src="/assets/main-5240163334.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/float-b782feca9a.js">
     <link rel="modulepreload" crossorigin href="/assets/project-slideshow-Bn57oUxR.js">
-    <link rel="stylesheet" crossorigin href="/assets/float-cta-T8Y6NMRF.css">
-    <link rel="stylesheet" href="/site-refinements.css?v=round3">
+    <link rel="stylesheet" crossorigin href="/assets/float-cta-a2887e0e28.css">
+    <link rel="stylesheet" href="/site-refinements.css?v=round4">
     <script type="module" src="/site-refinements.js?v=round3"></script>
   </head>
 
@@ -129,13 +129,17 @@
                  inaczej header zostaje biały nad kremowym tłem i znika. -->
             <div class="agency__media" data-agency-media data-tone="dark">
               <div class="agency__media-inner" data-agency-media-inner>
-                <!-- Wyciszone tło startuje od 23,5 s. Kliknięcie uruchamia pełny showreel z dźwiękiem od początku. -->
+                <!-- Showreel 2026-12. Wyciszone tło = film bez planszy z logo (4,9–62,2 s), bo logo strony leży już na wideo.
+                     Kliknięcie uruchamia pełny showreel z dźwiękiem od początku. -->
                 <video
-                  data-hero-loop="/media/hero-loop.mp4"
-                  data-hero-loop-mobile="/media/hero-loop-mobile.mp4"
-                  data-film-src="/media/hero-film.mp4"
-                  data-film-src-mobile="/media/hero-film-mobile.mp4"
-                  poster="/media/hero-film-poster.jpg"
+                  data-hero-loop="/media/showreel-2026-12/loop-1080.mp4"
+                  data-hero-loop-landscape="/media/showreel-2026-12/loop-720.mp4"
+                  data-hero-loop-portrait="/media/showreel-2026-12/loop-pion.mp4"
+                  data-film-src="/media/showreel-2026-12/film-1080.mp4"
+                  data-film-src-landscape="/media/showreel-2026-12/film-720.mp4"
+                  data-film-src-portrait="/media/showreel-2026-12/film-pion.mp4"
+                  data-poster-portrait="/media/showreel-2026-12/poster-pion.jpg"
+                  poster="/media/showreel-2026-12/poster-poziom.jpg"
                   autoplay
                   muted
                   playsinline
@@ -145,10 +149,15 @@
                 ></video>
                 <script>
                   (function (video) {
-                    // Telefon / tablet dostaje lżejszą pętlę 720p i lżejszy film; desktop zostaje przy pełnej jakości.
+                    // Telefon w pionie: wersja PION (720x1280). Telefon / tablet w poziomie: lżejsze 720p. Desktop: 1080p.
                     var mobile = window.matchMedia('(max-width: 820px), (hover: none) and (pointer: coarse)').matches;
-                    if (mobile) video.setAttribute('data-film-src', video.getAttribute('data-film-src-mobile'));
-                    video.setAttribute('src', video.getAttribute(mobile ? 'data-hero-loop-mobile' : 'data-hero-loop'));
+                    var portrait = window.matchMedia('(orientation: portrait)').matches;
+                    var variant = mobile ? (portrait ? 'portrait' : 'landscape') : '';
+                    if (variant) {
+                      video.setAttribute('data-film-src', video.getAttribute('data-film-src-' + variant));
+                      if (variant === 'portrait') video.setAttribute('poster', video.getAttribute('data-poster-portrait'));
+                    }
+                    video.setAttribute('src', video.getAttribute(variant ? 'data-hero-loop-' + variant : 'data-hero-loop'));
                   })(document.currentScript.previousElementSibling);
                 </script>
                 <div class="agency__veil" aria-hidden="true"></div>
