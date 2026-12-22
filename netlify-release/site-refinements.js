@@ -96,3 +96,60 @@ window.addEventListener('pageshow', (event) => {
   }
   jen.ScrollTrigger?.refresh();
 });
+
+// ================================================================ Runda 5 (2026-12-22) — klawiatura i czytniki ekranu
+
+// Zamknięte menu, podgląd zdjęć i showreel są tylko przezroczyste, więc bez `inert` Tab wchodził w niewidoczne linki.
+// Otwarta warstwa przejmuje fokus i trzyma go w środku, a po zamknięciu oddaje go tam, skąd przyszedł.
+const layerSelector = '.mega-menu, .lightbox, .showreel';
+const focusableSelector = 'a[href], button:not([disabled]), video[controls]';
+
+function manageLayer(layer) {
+  let wasOpen = false;
+  let returnTo = null;
+  const sync = () => {
+    const open = layer.classList.contains('is-open');
+    if (open === wasOpen && layer.inert === !open) return;
+    const active = document.activeElement;
+    const focusInside = layer.contains(active);
+    layer.inert = !open;
+    if (open && !wasOpen) {
+      if (!focusInside) {
+        returnTo = active;
+        layer.querySelector('button')?.focus({ preventScroll: true });
+      }
+    } else if (!open && wasOpen) {
+      if (focusInside || document.activeElement === document.body) returnTo?.focus?.({ preventScroll: true });
+      returnTo = null;
+    }
+    wasOpen = open;
+  };
+  sync();
+  new MutationObserver(sync).observe(layer, { attributes: true, attributeFilter: ['class'] });
+}
+
+document.querySelectorAll(layerSelector).forEach(manageLayer);
+// Podgląd zdjęć powstaje dopiero po wczytaniu czcionek.
+new MutationObserver((records) => {
+  records.forEach(({ addedNodes }) => addedNodes.forEach((node) => {
+    if (node.nodeType === 1 && node.matches(layerSelector)) manageLayer(node);
+  }));
+}).observe(document.body, { childList: true });
+
+document.addEventListener('keydown', (event) => {
+  if (event.key !== 'Tab') return;
+  const layer = document.querySelector('.lightbox.is-open, .showreel.is-open, .mega-menu.is-open');
+  if (!layer) return;
+  const items = [...layer.querySelectorAll(focusableSelector)];
+  if (!items.length) return;
+  const index = items.indexOf(document.activeElement);
+  const leaving = event.shiftKey ? index <= 0 : index === -1 || index === items.length - 1;
+  if (!leaving) return;
+  event.preventDefault();
+  items[event.shiftKey ? items.length - 1 : 0].focus();
+});
+
+// „Przejdź do treści”: przewinięcie robi skrypt strony, ale fokus zostawał w nagłówku.
+document.querySelector('.skip-link')?.addEventListener('click', () => {
+  document.getElementById('top')?.focus({ preventScroll: true });
+});
