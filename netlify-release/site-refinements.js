@@ -153,3 +153,35 @@ document.addEventListener('keydown', (event) => {
 document.querySelector('.skip-link')?.addEventListener('click', () => {
   document.getElementById('top')?.focus({ preventScroll: true });
 });
+
+// ================================================================ Runda 6 (2026-12-22) — mail w kontakcie
+
+// Link mailto otwiera program pocztowy, ale na komputerze bez ustawionej poczty nie dzieje się nic.
+// Po kliknięciu pokazujemy więc pod adresem drogę przez Gmaila, Outlooka w przeglądarce albo skopiowanie adresu.
+const contactMail = document.querySelector('.contact__mail');
+if (contactMail && !window.matchMedia('(hover: none), (pointer: coarse)').matches) {
+  contactMail.addEventListener('click', () => {
+    const actions = contactMail.closest('.contact__actions');
+    if (!actions || actions.querySelector('.contact__alt')) return;
+    const address = contactMail.getAttribute('href').replace(/^mailto:/, '').split('?')[0];
+    const to = encodeURIComponent(address);
+    const hint = document.createElement('p');
+    hint.className = 'contact__alt';
+    hint.setAttribute('role', 'status');
+    hint.innerHTML = 'Poczta się nie otworzyła? Napisz przez '
+      + `<a href="https://mail.google.com/mail/?view=cm&fs=1&to=${to}" target="_blank" rel="noopener noreferrer">Gmail</a> lub `
+      + `<a href="https://outlook.live.com/mail/0/deeplink/compose?to=${to}" target="_blank" rel="noopener noreferrer">Outlook</a> albo `
+      + '<button type="button">skopiuj adres</button>.';
+    const copy = hint.querySelector('button');
+    copy.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(address);
+        copy.textContent = 'adres skopiowany';
+      } catch {
+        copy.textContent = address;
+      }
+    });
+    actions.append(hint);
+    jen.ScrollTrigger?.refresh();
+  });
+}

@@ -378,3 +378,40 @@ iframe#nl-badge-frame {
   -webkit-clip-path: inset(0);
   clip-path: inset(0);
 }
+
+/* ================================================================ Runda 6 (2026-12-22) */
+
+/* [Kółko „Odtwórz showreel”] Słowa łamały się w jednej linijce tekstu, więc blok był szerszy niż napis,
+   a ikona miała puste pole z lewej. Teraz ikona i napis mają swoją prawdziwą szerokość i stoją na środku. */
+.agency__reel-cta-line {
+  display: block;
+  margin-right: -0.12em;
+}
+
+.agency__reel-cta:not(.is-playing) .agency__reel-cta-icon {
+  width: auto;
+}
+
+.agency__reel-cta:not(.is-playing) .agency__reel-cta-icon::after {
+  margin-left: 0;
+}
+
+/* [Mail w kontakcie] Podpowiedź po kliknięciu, gdy na komputerze nie ma ustawionego programu pocztowego. */
+.contact__alt {
+  flex-basis: 100%;
+  margin: 0;
+  font-size: var(--body-lg);
+  color: var(--muted);
+}
+
+.contact__alt a,
+.contact__alt button {
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--ink, #111);
+  font: inherit;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+  cursor: pointer;
+}
