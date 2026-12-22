@@ -3,7 +3,8 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <script>document.documentElement.classList.add('js')</script>
+    <script>document.documentElement.classList.add('js');try{var jePt=sessionStorage.getItem('jen_page_transition_color');if(jePt){document.documentElement.classList.add('is-pt-enter');document.documentElement.style.setProperty('--pt-enter-color',jePt);setTimeout(function(){document.documentElement.classList.remove('is-pt-enter')},7000)}}catch(e){}</script>
+    <style>html.is-pt-enter::after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483647;background:var(--pt-enter-color,#000)}</style>
     <title>Juicy Events, agencja eventowa dla marek, które chcą więcej</title>
     <meta
       name="description"
@@ -52,8 +53,8 @@
       ]
     }
     </script>
-    <script type="module" crossorigin src="/assets/main-5240163334.js"></script>
-    <link rel="modulepreload" crossorigin href="/assets/float-b782feca9a.js">
+    <script type="module" crossorigin src="/assets/main-66cea2a9c6.js"></script>
+    <link rel="modulepreload" crossorigin href="/assets/float-9e6cb69fea.js">
     <link rel="modulepreload" crossorigin href="/assets/project-slideshow-Bn57oUxR.js">
     <link rel="stylesheet" crossorigin href="/assets/float-cta-a2887e0e28.css">
     <link rel="stylesheet" href="/site-refinements.css?v=round4">
