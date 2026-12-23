@@ -75,6 +75,9 @@ export function prepareHomepageMedia() {
     document.querySelectorAll('video[data-late-poster]:not([poster])').forEach(video => {
       video.poster = video.dataset.latePoster;
     });
+    // Tło „Nie boimy się…” ma być gotowe także przy szybkim przewinięciu.
+    const missionImage = document.querySelector('.mission__bg img');
+    if (missionImage) missionImage.loading = 'eager';
   }, { once: true });
 
   return {

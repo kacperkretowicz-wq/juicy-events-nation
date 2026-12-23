@@ -1,5 +1,5 @@
 import { initAgencyMotion } from "./agency-motion-da8d6229d9.js";
-import { prepareHomepageMedia, playReelFromBeginning } from "./homepage-media-3c87efe5f2.js";
+import { prepareHomepageMedia, playReelFromBeginning } from "./homepage-media-9cb5f8f6cd.js";
 import{l as O,g as d,S as A,s as R,p as I,i as F,w as $,a as W,b as D,c as U,d as G,e as N,f as V,h as X,j as Y,k as J,m as K,n as Q,o as Z,q as ee,r as te}from"./float-85c35cacd5.js";import{i as ne,a as oe}from"./project-slideshow-Bn57oUxR.js";
 // 01 (napis „Premiera Volvo ES90”) i 10 (tabliczka z tekstem) mają typografię w kadrze — poza losowaniem.
 const introExcluded = new Set([1, 10]);
@@ -47,6 +47,7 @@ function fe() {
   }
 
   document.body.style.overflow = 'hidden';
+  intro.style.touchAction = 'none';
   O.stop();
 
   let finished = false;
@@ -101,11 +102,14 @@ function fe() {
     }));
   });
 
-  // Pasek przewijania i przeliczenie układu wracają jeszcze pod ostatnimi zdjęciami, a nie w trakcie odsłaniania strony.
+  // Układ przelicza się jeszcze pod ostatnim zdjęciem, a nie w trakcie odsłaniania strony.
+  // Blokada body i Lenis muszą zejść w tym samym kroku: gdy zostaje sama blokada na <html>, obszarem przewijania
+  // staje się body, a sekcje sticky (hero i „Nie boimy się…”) przyklejają się do niego zamiast do okna.
   function prepareReveal() {
     if (revealed) return;
     revealed = true;
     document.body.style.overflow = '';
+    O.start();
     document.dispatchEvent(new CustomEvent('jen:intro-done'));
   }
 
@@ -118,7 +122,6 @@ function fe() {
     prepareReveal();
     document.dispatchEvent(new CustomEvent('jen:intro-loaded'));
     intro.classList.add('is-done');
-    O.start();
     heroVideo?.dispatchEvent(new CustomEvent('jen:intro-done'));
     const removeIntro = () => {
       if (!intro.isConnected) return;
@@ -143,7 +146,7 @@ function fe() {
     photo = image;
     shown += 1;
     if (shown === introLogoShots) d.to(logo, { opacity: 0, duration: .1, ease: 'power1.out' });
-    if (queue.length <= 2) prepareReveal();
+    if (!queue.length) prepareReveal();
     decodeAhead();
     timer = setTimeout(nextShot, introShotTime);
   }
