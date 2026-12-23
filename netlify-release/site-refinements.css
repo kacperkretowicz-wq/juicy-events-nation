@@ -433,3 +433,21 @@ iframe#nl-badge-frame {
 .realizacje-hero h1 + .project-card__meta {
   margin-top: 1.5rem;
 }
+
+/* [Błysk na kompetencjach] Tekst i czerwona warstwa leżą w tym samym polu siatki, więc zawsze łamią się
+   identycznie. Wcześniej warstwa obejmowała też prawy odstęp nagłówka i na części szerokości miała jedną
+   linię, gdy tekst miał dwie. */
+.expertise-item__head h3.text-glow,
+.expertise.is-scroll .expertise-item__head h3.text-glow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.expertise-item__head h3 > .text-glow__base,
+.expertise-item__head h3 > .text-glow__fire {
+  position: relative;
+  inset: auto;
+  grid-area: 1 / 1;
+  display: block;
+  min-width: 0;
+}
