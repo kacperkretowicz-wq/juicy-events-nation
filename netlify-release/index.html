@@ -31,6 +31,8 @@
     <meta name="twitter:image" content="https://juicyevents.pl/media/og-cover.jpg" />
     <link rel="preload" href="/fonts/bebas-neue-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="preload" href="/fonts/bebas-neue-latin-ext-400-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href="/fonts/inter-latin-ext-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/media/favicon-32.png?v=je" type="image/png" sizes="32x32" />
     <link rel="icon" href="/media/favicon-16.png?v=je" type="image/png" sizes="16x16" />
     <link rel="apple-touch-icon" href="/media/apple-touch-icon.png?v=je" />
@@ -53,12 +55,14 @@
       ]
     }
     </script>
-    <script type="module" crossorigin src="/assets/main-9750a7c743.js"></script>
+    <script type="module" crossorigin src="/assets/main-688f99e7de.js"></script>
     <link rel="modulepreload" crossorigin href="/assets/float-85c35cacd5.js">
+    <link rel="modulepreload" crossorigin href="/assets/agency-motion-da8d6229d9.js">
+    <link rel="modulepreload" crossorigin href="/assets/homepage-media-3c87efe5f2.js">
     <link rel="modulepreload" crossorigin href="/assets/project-slideshow-Bn57oUxR.js">
     <link rel="stylesheet" crossorigin href="/assets/float-cta-a2887e0e28.css">
-    <link rel="stylesheet" href="/site-refinements.css?v=round6">
-    <script type="module" src="/site-refinements.js?v=round6"></script>
+    <link rel="stylesheet" href="/site-refinements.css?v=round7">
+    <script type="module" src="/site-refinements.js?v=round7"></script>
   </head>
 
   <body>
@@ -158,7 +162,12 @@
                       video.setAttribute('data-film-src', video.getAttribute('data-film-src-' + variant));
                       if (variant === 'portrait') video.setAttribute('poster', video.getAttribute('data-poster-portrait'));
                     }
-                    video.setAttribute('src', video.getAttribute(variant ? 'data-hero-loop-' + variant : 'data-hero-loop'));
+                    var preview = video.getAttribute(variant ? 'data-hero-loop-' + variant : 'data-hero-loop');
+                    video.setAttribute('data-preview-src', preview);
+                    // Przy wejściu z intro film pobiera się dopiero po zdjęciach intro (zdarzenie jen:intro-loaded).
+                    var load = function () { if (!video.getAttribute('src')) video.setAttribute('src', preview); };
+                    if (location.hash || document.referrer.indexOf(location.origin + '/') === 0) load();
+                    else setTimeout(load, 6000);
                   })(document.currentScript.previousElementSibling);
                 </script>
                 <div class="agency__veil" aria-hidden="true"></div>
@@ -263,7 +272,7 @@
                 data-work-video
                 src="/media/praca-loop.mp4"
                 data-work-film="/media/praca-film.mp4"
-                poster="/media/praca-loop-poster.jpg"
+                data-late-poster="/media/praca-loop-poster.jpg"
                 preload="none"
                 muted
                 loop
@@ -295,11 +304,11 @@
           <article class="project-card" data-project>
             <a class='project-card__link' href='/realizacje-signature-qrowd'>
               <span class="project-card__media">
-                <img class="project-card__cover" decoding="async" width="1067" height="1600" src="/media/realizacje/signature-qrowd/cover.jpg" alt="" loading="lazy" />
+                <img class="project-card__cover" decoding="async" width="1067" height="1600" srcset="/media/realizacje/signature-qrowd/m/cover-480.webp 480w, /media/realizacje/signature-qrowd/m/cover-640.webp 640w, /media/realizacje/signature-qrowd/m/cover-800.webp 800w, /media/realizacje/signature-qrowd/cover.jpg 1067w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 90vw, (max-resolution: 1.4dppx) and (max-width: 980px) 46vw, (max-resolution: 1.4dppx) and (max-width: 1600px) 47.5vw, (max-resolution: 1.4dppx) 742px, (max-width: 620px) 91.8vw, (max-width: 980px) 46.9vw, (max-width: 1600px) 48.5vw, 757px" src="/media/realizacje/signature-qrowd/cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
-                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1067" height="1600" src="/media/realizacje/signature-qrowd/01.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1067" height="1600" src="/media/realizacje/signature-qrowd/02.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1067" height="1600" src="/media/realizacje/signature-qrowd/04.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1067" height="1600" srcset="/media/realizacje/signature-qrowd/m/01-320.webp 320w, /media/realizacje/signature-qrowd/m/01-480.webp 480w, /media/realizacje/signature-qrowd/m/01-640.webp 640w, /media/realizacje/signature-qrowd/m/01-800.webp 800w, /media/realizacje/signature-qrowd/01.jpg 1067w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 33vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 17vw, (max-resolution: 1.4dppx) 252px, (max-width: 620px) 33.7vw, (max-width: 1500px) 17.3vw, 258px" src="/media/realizacje/signature-qrowd/01.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1067" height="1600" srcset="/media/realizacje/signature-qrowd/m/02-320.webp 320w, /media/realizacje/signature-qrowd/m/02-480.webp 480w, /media/realizacje/signature-qrowd/m/02-640.webp 640w, /media/realizacje/signature-qrowd/m/02-800.webp 800w, /media/realizacje/signature-qrowd/02.jpg 1067w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 33vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 17vw, (max-resolution: 1.4dppx) 252px, (max-width: 620px) 33.7vw, (max-width: 1500px) 17.3vw, 258px" src="/media/realizacje/signature-qrowd/02.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1067" height="1600" srcset="/media/realizacje/signature-qrowd/m/04-320.webp 320w, /media/realizacje/signature-qrowd/m/04-480.webp 480w, /media/realizacje/signature-qrowd/m/04-640.webp 640w, /media/realizacje/signature-qrowd/m/04-800.webp 800w, /media/realizacje/signature-qrowd/04.jpg 1067w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 33vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 17vw, (max-resolution: 1.4dppx) 252px, (max-width: 620px) 33.7vw, (max-width: 1500px) 17.3vw, 258px" src="/media/realizacje/signature-qrowd/04.jpg" alt="" loading="lazy" /></span>
                 </span>
               </span>
               <h3 class="project-card__title">40. urodziny Jacka | Signature Qrowd</h3>
@@ -309,11 +318,11 @@
           <article class="project-card" data-project>
             <a class='project-card__link' href='/realizacje-versaile'>
               <span class="project-card__media">
-                <img class="project-card__cover" decoding="async" width="1600" height="1067" src="/media/realizacje/versaile/cover.jpg" alt="" loading="lazy" />
+                <img class="project-card__cover" decoding="async" width="1600" height="1067" srcset="/media/realizacje/versaile/m/cover-480.webp 480w, /media/realizacje/versaile/m/cover-640.webp 640w, /media/realizacje/versaile/m/cover-800.webp 800w, /media/realizacje/versaile/m/cover-1000.webp 1000w, /media/realizacje/versaile/m/cover-1200.webp 1200w, /media/realizacje/versaile/cover.jpg 1600w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 159.3vw, (max-resolution: 1.4dppx) and (max-width: 980px) 81.4vw, (max-resolution: 1.4dppx) and (max-width: 1600px) 71.2vw, (max-resolution: 1.4dppx) 1113px, (max-width: 620px) 162.5vw, (max-width: 980px) 83.1vw, (max-width: 1600px) 72.7vw, 1135px" src="/media/realizacje/versaile/cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
-                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1600" height="1067" src="/media/realizacje/versaile/01.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1067" height="1600" src="/media/realizacje/versaile/02.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1600" height="1067" src="/media/realizacje/versaile/03.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1600" height="1067" srcset="/media/realizacje/versaile/m/01-320.webp 320w, /media/realizacje/versaile/m/01-480.webp 480w, /media/realizacje/versaile/m/01-640.webp 640w, /media/realizacje/versaile/m/01-800.webp 800w, /media/realizacje/versaile/m/01-1000.webp 1000w, /media/realizacje/versaile/m/01-1200.webp 1200w, /media/realizacje/versaile/01.jpg 1600w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 66vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 34vw, (max-resolution: 1.4dppx) 504px, (max-width: 620px) 67.3vw, (max-width: 1500px) 34.7vw, 514px" src="/media/realizacje/versaile/01.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1067" height="1600" srcset="/media/realizacje/versaile/m/02-320.webp 320w, /media/realizacje/versaile/m/02-480.webp 480w, /media/realizacje/versaile/m/02-640.webp 640w, /media/realizacje/versaile/m/02-800.webp 800w, /media/realizacje/versaile/02.jpg 1067w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 33vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 17vw, (max-resolution: 1.4dppx) 252px, (max-width: 620px) 33.7vw, (max-width: 1500px) 17.3vw, 258px" src="/media/realizacje/versaile/02.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1600" height="1067" srcset="/media/realizacje/versaile/m/03-320.webp 320w, /media/realizacje/versaile/m/03-480.webp 480w, /media/realizacje/versaile/m/03-640.webp 640w, /media/realizacje/versaile/m/03-800.webp 800w, /media/realizacje/versaile/m/03-1000.webp 1000w, /media/realizacje/versaile/m/03-1200.webp 1200w, /media/realizacje/versaile/03.jpg 1600w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 66vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 34vw, (max-resolution: 1.4dppx) 504px, (max-width: 620px) 67.3vw, (max-width: 1500px) 34.7vw, 514px" src="/media/realizacje/versaile/03.jpg" alt="" loading="lazy" /></span>
                 </span>
               </span>
               <h3 class="project-card__title">Urodziny Eryka | Versaile</h3>
@@ -323,11 +332,11 @@
           <article class="project-card" data-project>
             <a class='project-card__link' href='/realizacje-caravans-salon'>
               <span class="project-card__media">
-                <img class="project-card__cover" decoding="async" width="901" height="1600" src="/media/realizacje/caravans-salon/cover.jpg" alt="" loading="lazy" />
+                <img class="project-card__cover" decoding="async" width="901" height="1600" srcset="/media/realizacje/caravans-salon/m/cover-480.webp 480w, /media/realizacje/caravans-salon/m/cover-640.webp 640w, /media/realizacje/caravans-salon/cover.jpg 901w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 90vw, (max-resolution: 1.4dppx) and (max-width: 980px) 46vw, (max-resolution: 1.4dppx) and (max-width: 1600px) 47.5vw, (max-resolution: 1.4dppx) 742px, (max-width: 620px) 91.8vw, (max-width: 980px) 46.9vw, (max-width: 1600px) 48.5vw, 757px" src="/media/realizacje/caravans-salon/cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
-                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="901" height="1600" src="/media/realizacje/caravans-salon/01.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="901" height="1600" src="/media/realizacje/caravans-salon/03.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="901" height="1600" src="/media/realizacje/caravans-salon/04.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="901" height="1600" srcset="/media/realizacje/caravans-salon/m/01-320.webp 320w, /media/realizacje/caravans-salon/m/01-480.webp 480w, /media/realizacje/caravans-salon/m/01-640.webp 640w, /media/realizacje/caravans-salon/m/01-800.webp 800w, /media/realizacje/caravans-salon/01.jpg 901w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 33vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 17vw, (max-resolution: 1.4dppx) 252px, (max-width: 620px) 33.7vw, (max-width: 1500px) 17.3vw, 258px" src="/media/realizacje/caravans-salon/01.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="901" height="1600" srcset="/media/realizacje/caravans-salon/m/03-320.webp 320w, /media/realizacje/caravans-salon/m/03-480.webp 480w, /media/realizacje/caravans-salon/m/03-640.webp 640w, /media/realizacje/caravans-salon/03.jpg 901w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 33vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 17vw, (max-resolution: 1.4dppx) 252px, (max-width: 620px) 33.7vw, (max-width: 1500px) 17.3vw, 258px" src="/media/realizacje/caravans-salon/03.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="901" height="1600" srcset="/media/realizacje/caravans-salon/m/04-320.webp 320w, /media/realizacje/caravans-salon/m/04-480.webp 480w, /media/realizacje/caravans-salon/m/04-640.webp 640w, /media/realizacje/caravans-salon/04.jpg 901w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 33vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 17vw, (max-resolution: 1.4dppx) 252px, (max-width: 620px) 33.7vw, (max-width: 1500px) 17.3vw, 258px" src="/media/realizacje/caravans-salon/04.jpg" alt="" loading="lazy" /></span>
                 </span>
               </span>
               <h3 class="project-card__title">Stoisko na Caravans Salon Poland 2026 | Wadowscy Campery</h3>
@@ -337,10 +346,10 @@
           <article class="project-card" data-project>
             <a class='project-card__link' href='/realizacje-volvo'>
               <span class="project-card__media">
-                <img class="project-card__cover" decoding="async" width="1290" height="860" src="/media/realizacje/volvo/es90-cover.jpg" alt="" loading="lazy" />
+                <img class="project-card__cover" decoding="async" width="1290" height="860" srcset="/media/realizacje/volvo/m/es90-cover-480.webp 480w, /media/realizacje/volvo/m/es90-cover-640.webp 640w, /media/realizacje/volvo/m/es90-cover-800.webp 800w, /media/realizacje/volvo/m/es90-cover-1000.webp 1000w, /media/realizacje/volvo/es90-cover.jpg 1290w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 159.4vw, (max-resolution: 1.4dppx) and (max-width: 980px) 81.5vw, (max-resolution: 1.4dppx) and (max-width: 1600px) 71.3vw, (max-resolution: 1.4dppx) 1113px, (max-width: 620px) 162.6vw, (max-width: 980px) 83.1vw, (max-width: 1600px) 72.7vw, 1136px" src="/media/realizacje/volvo/es90-cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
-                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1290" height="860" src="/media/realizacje/volvo/es90-01.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1290" height="860" src="/media/realizacje/volvo/es90-03.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1290" height="860" srcset="/media/realizacje/volvo/m/es90-01-320.webp 320w, /media/realizacje/volvo/m/es90-01-480.webp 480w, /media/realizacje/volvo/m/es90-01-640.webp 640w, /media/realizacje/volvo/m/es90-01-800.webp 800w, /media/realizacje/volvo/m/es90-01-1000.webp 1000w, /media/realizacje/volvo/es90-01.jpg 1290w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 66vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 34vw, (max-resolution: 1.4dppx) 504px, (max-width: 620px) 67.3vw, (max-width: 1500px) 34.7vw, 515px" src="/media/realizacje/volvo/es90-01.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1290" height="860" srcset="/media/realizacje/volvo/m/es90-03-320.webp 320w, /media/realizacje/volvo/m/es90-03-480.webp 480w, /media/realizacje/volvo/m/es90-03-640.webp 640w, /media/realizacje/volvo/m/es90-03-800.webp 800w, /media/realizacje/volvo/m/es90-03-1000.webp 1000w, /media/realizacje/volvo/es90-03.jpg 1290w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 66vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 34vw, (max-resolution: 1.4dppx) 504px, (max-width: 620px) 67.3vw, (max-width: 1500px) 34.7vw, 515px" src="/media/realizacje/volvo/es90-03.jpg" alt="" loading="lazy" /></span>
                 </span>
               </span>
               <h3 class="project-card__title">Premiera nowego modelu Volvo ES90 | Volvo Wadowscy</h3>
@@ -350,11 +359,11 @@
           <article class="project-card" data-project>
             <a class='project-card__link' href='/realizacje-multichem'>
               <span class="project-card__media">
-                <img class="project-card__cover" decoding="async" width="1600" height="1067" src="/media/realizacje/multichem/m30-cover.jpg" alt="" loading="lazy" />
+                <img class="project-card__cover" decoding="async" width="1600" height="1067" srcset="/media/realizacje/multichem/m/m30-cover-480.webp 480w, /media/realizacje/multichem/m/m30-cover-640.webp 640w, /media/realizacje/multichem/m/m30-cover-800.webp 800w, /media/realizacje/multichem/m/m30-cover-1000.webp 1000w, /media/realizacje/multichem/m/m30-cover-1200.webp 1200w, /media/realizacje/multichem/m30-cover.jpg 1600w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 159.3vw, (max-resolution: 1.4dppx) and (max-width: 980px) 81.4vw, (max-resolution: 1.4dppx) and (max-width: 1600px) 71.2vw, (max-resolution: 1.4dppx) 1113px, (max-width: 620px) 162.5vw, (max-width: 980px) 83.1vw, (max-width: 1600px) 72.7vw, 1135px" src="/media/realizacje/multichem/m30-cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
-                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1600" height="900" src="/media/realizacje/multichem/m30-01.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1067" height="1600" src="/media/realizacje/multichem/m30-02.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1600" height="1067" src="/media/realizacje/multichem/m30-03.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1600" height="900" srcset="/media/realizacje/multichem/m/m30-01-320.webp 320w, /media/realizacje/multichem/m/m30-01-480.webp 480w, /media/realizacje/multichem/m/m30-01-640.webp 640w, /media/realizacje/multichem/m/m30-01-800.webp 800w, /media/realizacje/multichem/m/m30-01-1000.webp 1000w, /media/realizacje/multichem/m/m30-01-1200.webp 1200w, /media/realizacje/multichem/m30-01.jpg 1600w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 78.2vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 40.3vw, (max-resolution: 1.4dppx) 598px, (max-width: 620px) 79.8vw, (max-width: 1500px) 41.1vw, 610px" src="/media/realizacje/multichem/m30-01.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1067" height="1600" srcset="/media/realizacje/multichem/m/m30-02-320.webp 320w, /media/realizacje/multichem/m/m30-02-480.webp 480w, /media/realizacje/multichem/m/m30-02-640.webp 640w, /media/realizacje/multichem/m/m30-02-800.webp 800w, /media/realizacje/multichem/m30-02.jpg 1067w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 33vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 17vw, (max-resolution: 1.4dppx) 252px, (max-width: 620px) 33.7vw, (max-width: 1500px) 17.3vw, 258px" src="/media/realizacje/multichem/m30-02.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1600" height="1067" srcset="/media/realizacje/multichem/m/m30-03-320.webp 320w, /media/realizacje/multichem/m/m30-03-480.webp 480w, /media/realizacje/multichem/m/m30-03-640.webp 640w, /media/realizacje/multichem/m/m30-03-800.webp 800w, /media/realizacje/multichem/m/m30-03-1000.webp 1000w, /media/realizacje/multichem/m/m30-03-1200.webp 1200w, /media/realizacje/multichem/m30-03.jpg 1600w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 66vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 34vw, (max-resolution: 1.4dppx) 504px, (max-width: 620px) 67.3vw, (max-width: 1500px) 34.7vw, 514px" src="/media/realizacje/multichem/m30-03.jpg" alt="" loading="lazy" /></span>
                 </span>
               </span>
               <h3 class="project-card__title">Jubileusz 30-lecia | Multichem</h3>
@@ -364,11 +373,11 @@
           <article class="project-card" data-project>
             <a class='project-card__link' href='/realizacje-oriental-odyssey'>
               <span class="project-card__media">
-                <img class="project-card__cover" decoding="async" width="1600" height="1066" src="/media/realizacje/oriental-odyssey/cover.jpg" alt="" loading="lazy" />
+                <img class="project-card__cover" decoding="async" width="1600" height="1066" srcset="/media/realizacje/oriental-odyssey/m/cover-480.webp 480w, /media/realizacje/oriental-odyssey/m/cover-640.webp 640w, /media/realizacje/oriental-odyssey/m/cover-800.webp 800w, /media/realizacje/oriental-odyssey/m/cover-1000.webp 1000w, /media/realizacje/oriental-odyssey/m/cover-1200.webp 1200w, /media/realizacje/oriental-odyssey/cover.jpg 1600w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 159.5vw, (max-resolution: 1.4dppx) and (max-width: 980px) 81.5vw, (max-resolution: 1.4dppx) and (max-width: 1600px) 71.3vw, (max-resolution: 1.4dppx) 1114px, (max-width: 620px) 162.7vw, (max-width: 980px) 83.1vw, (max-width: 1600px) 72.7vw, 1136px" src="/media/realizacje/oriental-odyssey/cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
-                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1066" height="1600" src="/media/realizacje/oriental-odyssey/01.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1600" height="1066" src="/media/realizacje/oriental-odyssey/02.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1600" height="1066" src="/media/realizacje/oriental-odyssey/03.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1066" height="1600" srcset="/media/realizacje/oriental-odyssey/m/01-320.webp 320w, /media/realizacje/oriental-odyssey/m/01-480.webp 480w, /media/realizacje/oriental-odyssey/m/01-640.webp 640w, /media/realizacje/oriental-odyssey/m/01-800.webp 800w, /media/realizacje/oriental-odyssey/01.jpg 1066w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 33vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 17vw, (max-resolution: 1.4dppx) 252px, (max-width: 620px) 33.7vw, (max-width: 1500px) 17.3vw, 258px" src="/media/realizacje/oriental-odyssey/01.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1600" height="1066" srcset="/media/realizacje/oriental-odyssey/m/02-320.webp 320w, /media/realizacje/oriental-odyssey/m/02-480.webp 480w, /media/realizacje/oriental-odyssey/m/02-640.webp 640w, /media/realizacje/oriental-odyssey/m/02-800.webp 800w, /media/realizacje/oriental-odyssey/m/02-1000.webp 1000w, /media/realizacje/oriental-odyssey/m/02-1200.webp 1200w, /media/realizacje/oriental-odyssey/02.jpg 1600w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 66vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 34vw, (max-resolution: 1.4dppx) 505px, (max-width: 620px) 67.4vw, (max-width: 1500px) 34.7vw, 515px" src="/media/realizacje/oriental-odyssey/02.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1600" height="1066" srcset="/media/realizacje/oriental-odyssey/m/03-320.webp 320w, /media/realizacje/oriental-odyssey/m/03-480.webp 480w, /media/realizacje/oriental-odyssey/m/03-640.webp 640w, /media/realizacje/oriental-odyssey/m/03-800.webp 800w, /media/realizacje/oriental-odyssey/m/03-1000.webp 1000w, /media/realizacje/oriental-odyssey/m/03-1200.webp 1200w, /media/realizacje/oriental-odyssey/03.jpg 1600w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 66vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 34vw, (max-resolution: 1.4dppx) 505px, (max-width: 620px) 67.4vw, (max-width: 1500px) 34.7vw, 515px" src="/media/realizacje/oriental-odyssey/03.jpg" alt="" loading="lazy" /></span>
                 </span>
               </span>
               <h3 class="project-card__title">Kilkudniowy festiwal Oriental Odyssey | Wege Invest</h3>
@@ -378,12 +387,12 @@
           <article class="project-card" data-project>
             <a class='project-card__link' href='/realizacje-best-driver'>
               <span class="project-card__media">
-                <img class="project-card__cover" decoding="async" width="1280" height="853" src="/media/realizacje/best-driver/12.webp" alt="" loading="lazy" />
+                <img class="project-card__cover" decoding="async" width="1280" height="853" srcset="/media/realizacje/best-driver/m/12-480.webp 480w, /media/realizacje/best-driver/m/12-640.webp 640w, /media/realizacje/best-driver/m/12-800.webp 800w, /media/realizacje/best-driver/m/12-1000.webp 1000w, /media/realizacje/best-driver/12.webp 1280w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 159.4vw, (max-resolution: 1.4dppx) and (max-width: 980px) 81.5vw, (max-resolution: 1.4dppx) and (max-width: 1600px) 71.3vw, (max-resolution: 1.4dppx) 1114px, (max-width: 620px) 162.6vw, (max-width: 980px) 83.1vw, (max-width: 1600px) 72.7vw, 1136px" src="/media/realizacje/best-driver/12.webp" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
-                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1280" height="853" src="/media/realizacje/best-driver/02.webp" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1280" height="853" src="/media/realizacje/best-driver/07.webp" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1280" height="853" src="/media/realizacje/best-driver/08.webp" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1280" height="853" src="/media/realizacje/best-driver/15.webp" alt="" loading="lazy" /></span>
+                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1280" height="853" srcset="/media/realizacje/best-driver/m/02-320.webp 320w, /media/realizacje/best-driver/m/02-480.webp 480w, /media/realizacje/best-driver/m/02-640.webp 640w, /media/realizacje/best-driver/m/02-800.webp 800w, /media/realizacje/best-driver/m/02-1000.webp 1000w, /media/realizacje/best-driver/02.webp 1280w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 66vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 34vw, (max-resolution: 1.4dppx) 505px, (max-width: 620px) 67.3vw, (max-width: 1500px) 34.7vw, 515px" src="/media/realizacje/best-driver/02.webp" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1280" height="853" srcset="/media/realizacje/best-driver/m/07-320.webp 320w, /media/realizacje/best-driver/m/07-480.webp 480w, /media/realizacje/best-driver/m/07-640.webp 640w, /media/realizacje/best-driver/m/07-800.webp 800w, /media/realizacje/best-driver/m/07-1000.webp 1000w, /media/realizacje/best-driver/07.webp 1280w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 66vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 34vw, (max-resolution: 1.4dppx) 505px, (max-width: 620px) 67.3vw, (max-width: 1500px) 34.7vw, 515px" src="/media/realizacje/best-driver/07.webp" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1280" height="853" srcset="/media/realizacje/best-driver/m/08-320.webp 320w, /media/realizacje/best-driver/m/08-480.webp 480w, /media/realizacje/best-driver/m/08-640.webp 640w, /media/realizacje/best-driver/m/08-800.webp 800w, /media/realizacje/best-driver/m/08-1000.webp 1000w, /media/realizacje/best-driver/08.webp 1280w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 66vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 34vw, (max-resolution: 1.4dppx) 505px, (max-width: 620px) 67.3vw, (max-width: 1500px) 34.7vw, 515px" src="/media/realizacje/best-driver/08.webp" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1280" height="853" srcset="/media/realizacje/best-driver/m/15-320.webp 320w, /media/realizacje/best-driver/m/15-480.webp 480w, /media/realizacje/best-driver/m/15-640.webp 640w, /media/realizacje/best-driver/m/15-800.webp 800w, /media/realizacje/best-driver/m/15-1000.webp 1000w, /media/realizacje/best-driver/15.webp 1280w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 66vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 34vw, (max-resolution: 1.4dppx) 505px, (max-width: 620px) 67.3vw, (max-width: 1500px) 34.7vw, 515px" src="/media/realizacje/best-driver/15.webp" alt="" loading="lazy" /></span>
                 </span>
               </span>
               <h3 class="project-card__title">Jubileusz 10-lecia | Best Driver</h3>
@@ -393,11 +402,11 @@
           <article class="project-card" data-project>
             <a class='project-card__link' href='/realizacje-grupa-lion'>
               <span class="project-card__media">
-                <img class="project-card__cover" decoding="async" width="1600" height="1067" src="/media/realizacje/grupa-lion/cover.jpg" alt="" loading="lazy" />
+                <img class="project-card__cover" decoding="async" width="1600" height="1067" srcset="/media/realizacje/grupa-lion/m/cover-480.webp 480w, /media/realizacje/grupa-lion/m/cover-640.webp 640w, /media/realizacje/grupa-lion/m/cover-800.webp 800w, /media/realizacje/grupa-lion/m/cover-1000.webp 1000w, /media/realizacje/grupa-lion/m/cover-1200.webp 1200w, /media/realizacje/grupa-lion/cover.jpg 1600w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 159.3vw, (max-resolution: 1.4dppx) and (max-width: 980px) 81.4vw, (max-resolution: 1.4dppx) and (max-width: 1600px) 71.2vw, (max-resolution: 1.4dppx) 1113px, (max-width: 620px) 162.5vw, (max-width: 980px) 83.1vw, (max-width: 1600px) 72.7vw, 1135px" src="/media/realizacje/grupa-lion/cover.jpg" alt="" loading="lazy" />
                 <span class="project-card__peek" data-project-peek data-peek-slideshow>
-                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1600" height="1067" src="/media/realizacje/grupa-lion/01.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1065" height="1600" src="/media/realizacje/grupa-lion/02.jpg" alt="" loading="lazy" /></span>
-                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1600" height="1067" src="/media/realizacje/grupa-lion/04.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide is-active" data-peek-slide><img decoding="async" width="1600" height="1067" srcset="/media/realizacje/grupa-lion/m/01-320.webp 320w, /media/realizacje/grupa-lion/m/01-480.webp 480w, /media/realizacje/grupa-lion/m/01-640.webp 640w, /media/realizacje/grupa-lion/m/01-800.webp 800w, /media/realizacje/grupa-lion/m/01-1000.webp 1000w, /media/realizacje/grupa-lion/m/01-1200.webp 1200w, /media/realizacje/grupa-lion/01.jpg 1600w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 66vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 34vw, (max-resolution: 1.4dppx) 504px, (max-width: 620px) 67.3vw, (max-width: 1500px) 34.7vw, 514px" src="/media/realizacje/grupa-lion/01.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1065" height="1600" srcset="/media/realizacje/grupa-lion/m/02-320.webp 320w, /media/realizacje/grupa-lion/m/02-480.webp 480w, /media/realizacje/grupa-lion/m/02-640.webp 640w, /media/realizacje/grupa-lion/m/02-800.webp 800w, /media/realizacje/grupa-lion/02.jpg 1065w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 33vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 17vw, (max-resolution: 1.4dppx) 252px, (max-width: 620px) 33.7vw, (max-width: 1500px) 17.3vw, 258px" src="/media/realizacje/grupa-lion/02.jpg" alt="" loading="lazy" /></span>
+                  <span class="peek-slide" data-peek-slide><img decoding="async" width="1600" height="1067" srcset="/media/realizacje/grupa-lion/m/04-320.webp 320w, /media/realizacje/grupa-lion/m/04-480.webp 480w, /media/realizacje/grupa-lion/m/04-640.webp 640w, /media/realizacje/grupa-lion/m/04-800.webp 800w, /media/realizacje/grupa-lion/m/04-1000.webp 1000w, /media/realizacje/grupa-lion/m/04-1200.webp 1200w, /media/realizacje/grupa-lion/04.jpg 1600w" sizes="(max-resolution: 1.4dppx) and (max-width: 620px) 66vw, (max-resolution: 1.4dppx) and (max-width: 1500px) 34vw, (max-resolution: 1.4dppx) 504px, (max-width: 620px) 67.3vw, (max-width: 1500px) 34.7vw, 514px" src="/media/realizacje/grupa-lion/04.jpg" alt="" loading="lazy" /></span>
                 </span>
               </span>
               <h3 class="project-card__title">Jubileusz 20-lecia | Grupa Lion</h3>
@@ -664,7 +673,7 @@
       <div class="showreel__stage">
         <div class="showreel__track" data-showreel-track>
           <figure class="is-active">
-            <video data-showreel-video src="/media/je-showreel.mp4" poster="/media/je-showreel-poster.jpg" playsinline preload="none" controls></video>
+            <video data-showreel-video src="/media/je-showreel.mp4" data-late-poster="/media/je-showreel-poster.jpg" playsinline preload="none" controls></video>
           </figure>
         </div>
       </div>
@@ -682,7 +691,7 @@
         <img src="/media/logo-juicy-events.png" alt="" width="420" height="80" decoding="async" />
       </span>
       <span class="showreel-toggle__face showreel-toggle__face--video" aria-hidden="true">
-        <video data-showreel-toggle-video src="/media/je-loop.mp4" poster="/media/je-loop-poster.jpg" muted playsinline loop preload="none"></video>
+        <video data-showreel-toggle-video src="/media/je-loop.mp4" data-late-poster="/media/je-loop-poster.jpg" muted playsinline loop preload="none"></video>
       </span>
     </button>
 

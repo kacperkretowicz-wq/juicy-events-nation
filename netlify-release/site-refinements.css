@@ -415,3 +415,11 @@ iframe#nl-badge-frame {
   text-underline-offset: 0.2em;
   cursor: pointer;
 }
+
+/* ================================================================ Runda 7 (2026-12-23) */
+
+/* [Zdjęcie główne realizacji] GSAP zapamiętuje skalę z chwili startu: 1.03 przed odsłonięciem, 1 po nim.
+   Stała wartość daje ten sam kadr przy każdym wejściu, niezależnie od szybkości łącza. */
+.js .fx-media-reveal.is-media-revealed[data-parallax-media] > img {
+  transform: scale(1.03);
+}
