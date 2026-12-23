@@ -423,3 +423,13 @@ iframe#nl-badge-frame {
 .js .fx-media-reveal.is-media-revealed[data-parallax-media] > img {
   transform: scale(1.03);
 }
+
+/* [Tytuły realizacji] „10-lecia |” nie łamie się w środku, a kreska zostaje na końcu wiersza. */
+.nowrap {
+  white-space: nowrap;
+}
+
+/* Realizacja bez miejsca pod tytułem: etykiety trzymają taki odstęp jak na pozostałych stronach. */
+.realizacje-hero h1 + .project-card__meta {
+  margin-top: 1.5rem;
+}
