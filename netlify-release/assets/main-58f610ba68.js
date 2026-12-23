@@ -67,13 +67,19 @@ function fe() {
       image.onload = () => { shot.loaded = true; resolve(); };
       image.onerror = resolve;
     });
-    image.src = path;
+    shot.load = () => { image.src = path; return shot.settled; };
     return shot;
   });
+  // Po cztery naraz: pierwsze zdjęcia są gotowe od razu, a reszta dochodzi w trakcie pokazu.
+  const toLoad = [...queue];
+  const loadNext = async () => {
+    for (let shot = toLoad.shift(); shot; shot = toLoad.shift()) await shot.load();
+  };
+  for (let lane = 0; lane < 4; lane++) loadNext();
   const total = queue.length;
   const allLoaded = Promise.all(queue.map(shot => shot.settled));
   // Film w tle rusza z pobieraniem dopiero po zdjęciach intro, żeby nie zabierał im łącza.
-  Promise.race([allLoaded, wait(2500)]).then(() => document.dispatchEvent(new CustomEvent('jen:intro-loaded')));
+  allLoaded.then(() => document.dispatchEvent(new CustomEvent('jen:intro-loaded')));
 
   function decodeAhead() {
     queue.filter(shot => shot.loaded).slice(0, 3).forEach(shot => {
@@ -127,7 +133,7 @@ function fe() {
     if (finished) return;
     const index = queue.findIndex(shot => shot.ready);
     if (index < 0) {
-      if (!queue.length || waited >= 400) finish();
+      if (!queue.length || waited >= 160) finish();
       else timer = setTimeout(nextShot, 20, waited + 20);
       return;
     }
