@@ -465,3 +465,14 @@ iframe#nl-badge-frame {
     transform: translateZ(0);
   }
 }
+
+/* [Przejście hero → „Po co ci agencja…” na telefonie] Tło, oba napisy, logo nagłówka i kreska mają własne warstwy:
+   przy przewijaniu są tylko przesuwane, a nie malowane od nowa w każdej klatce. */
+@media (hover: none) and (pointer: coarse) {
+  .agency__media-inner,
+  .agency__edge,
+  .agency__layer--dark { will-change: transform; }
+  .agency__headline { will-change: transform, opacity; }
+  .agency__intro,
+  .site-header__logo img { will-change: opacity; }
+}
