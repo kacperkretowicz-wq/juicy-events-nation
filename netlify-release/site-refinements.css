@@ -451,3 +451,17 @@ iframe#nl-badge-frame {
   display: block;
   min-width: 0;
 }
+
+/* [Ziarno na telefonie] Szum z filtra SVG przeglądarka liczy na procesorze od nowa przy każdej zmianie wysokości okna,
+   a chowający się pasek Safari zmienia ją co klatkę — stąd zacięcie przy pierwszym przewinięciu.
+   Na dotyku to samo ziarno jest gotowym kaflem, a warstwa ma stałą wysokość, więc nie ma czego przeliczać. */
+@media (hover: none) and (pointer: coarse) {
+  .grain {
+    bottom: auto;
+    height: 100vh;
+    height: 100lvh;
+    background-image: url("/assets/grain-6a79d1c0e0.webp");
+    background-size: 50vmin 50vmin;
+    transform: translateZ(0);
+  }
+}
