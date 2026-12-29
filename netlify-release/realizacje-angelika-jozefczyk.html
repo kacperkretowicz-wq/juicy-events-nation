@@ -3,6 +3,14 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <script>/* Dotyk: rozmiary liczone od ekranu mierzymy raz, w pikselach. Chowający się pasek przeglądarki zmienia wysokość okna co klatkę i zmuszał do przeliczenia całej strony. Ponowny pomiar dopiero po zmianie szerokości (obrót). */
+(function(d,w){if(!w.matchMedia('(hover: none) and (pointer: coarse)').matches)return;var seen={},last=0;
+function box(h){var p=d.createElement('div'),r;p.style.cssText='position:fixed;top:0;left:0;visibility:hidden;width:100vw;height:100vh';p.style.height=h;d.documentElement.appendChild(p);r=p.getBoundingClientRect();d.documentElement.removeChild(p);return r}
+function set(){var W=w.innerWidth,m=seen[W];last=W;if(!m){var l=box('100lvh'),s=box('100svh').height,h=l.height;if(!l.width||!s)return;
+if(h-s<2&&(/iP(hone|od|ad)/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))){var a=screen.width,b=screen.height;h=Math.max(h,Math.min(l.width>s?Math.min(a,b):Math.max(a,b),s+140))}
+m=seen[W]={vw:l.width,svh:s,lvh:h,vh:h,vmin:Math.min(l.width,h)}}
+for(var k in m)d.documentElement.style.setProperty('--je-'+k,m[k]/100+'px')}
+set();w.addEventListener('resize',function(){if(w.innerWidth!==last)set()})})(document,window)</script>
     <script>document.documentElement.classList.add('js');try{var jePt=sessionStorage.getItem('jen_page_transition_color');if(jePt){document.documentElement.classList.add('is-pt-enter');document.documentElement.style.setProperty('--pt-enter-color',jePt);setTimeout(function(){document.documentElement.classList.remove('is-pt-enter')},7000)}}catch(e){}</script>
     <style>html.is-pt-enter::after{content:"";position:fixed;top:0;right:0;bottom:0;left:0;z-index:2147483647;background:var(--pt-enter-color,#000)}</style>
     <title>Pokaz kolekcji | Angelika Józefczyk – Juicy Events</title>
@@ -39,9 +47,9 @@
     <script type="module" crossorigin src="/assets/float-85c35cacd5.js"></script>
     <script type="module" crossorigin src="/assets/project-media-aae9ae2bdc.js"></script>
     <script type="module" crossorigin src="/assets/realizacje-634f373947.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/float-cta-a2887e0e28.css">
-    <link rel="stylesheet" href="/site-refinements.css?v=round11">
-    <script type="module" src="/site-refinements.js?v=round11"></script>
+    <link rel="stylesheet" crossorigin href="/assets/float-cta-636ba2508a.css">
+    <link rel="stylesheet" href="/site-refinements.css?v=round12">
+    <script type="module" src="/site-refinements.js?v=round12"></script>
   </head>
 
   <body>

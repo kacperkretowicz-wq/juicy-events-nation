@@ -185,3 +185,14 @@ if (contactMail && !window.matchMedia('(hover: none), (pointer: coarse)').matche
     jen.ScrollTrigger?.refresh();
   });
 }
+
+// ================================================================ Runda 12 (2026-12-29) — płynność na laptopie
+
+// Karta graficzna przygotowuje rozmycie nagłówka od razu (na stronie głównej pod intro), a nie w trakcie przewijania.
+if (!window.matchMedia('(max-width: 620px)').matches) {
+  const warmup = document.createElement('div');
+  warmup.className = 'je-blur-warmup';
+  warmup.setAttribute('aria-hidden', 'true');
+  document.body.append(warmup);
+  setTimeout(() => warmup.remove(), 600);
+}

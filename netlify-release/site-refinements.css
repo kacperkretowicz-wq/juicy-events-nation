@@ -1,5 +1,5 @@
 .project-card__title {
-  margin-top: clamp(.85rem, 1.6vw, 1.35rem);
+  margin-top: clamp(.85rem, calc(1.6 * var(--je-vw)), 1.35rem);
   white-space: normal;
   overflow: visible;
   overflow-wrap: anywhere;
@@ -8,7 +8,7 @@
 
 .realizacje-hero h1 {
   max-width: 32ch;
-  font-size: clamp(2.25rem, 6.25vw, 6.25rem);
+  font-size: clamp(2.25rem, calc(6.25 * var(--je-vw)), 6.25rem);
   overflow-wrap: anywhere;
   text-wrap: balance;
 }
@@ -31,12 +31,12 @@
 }
 
 .clients__item {
-  --logo-h: clamp(2.1rem, 3.2vw, 2.75rem);
+  --logo-h: clamp(2.1rem, calc(3.2 * var(--je-vw)), 2.75rem);
   height: calc(var(--logo-h) * 1.45);
 }
 
 .clients__item img {
-  max-width: clamp(8rem, 18vw, 13.5rem);
+  max-width: clamp(8rem, calc(18 * var(--je-vw)), 13.5rem);
   filter: brightness(0);
   mix-blend-mode: normal;
 }
@@ -55,7 +55,7 @@
 
 @media (max-width: 620px) {
   .clients__item {
-    --logo-h: clamp(1.65rem, 7vw, 2rem);
+    --logo-h: clamp(1.65rem, calc(7 * var(--je-vw)), 2rem);
   }
 }
 
@@ -78,7 +78,7 @@
 
   .agency__intro-title {
     max-width: 18ch;
-    font-size: clamp(2.5rem, 11.8vw, 4.2rem);
+    font-size: clamp(2.5rem, calc(11.8 * var(--je-vw)), 4.2rem);
   }
 
   .expertise.is-scroll .expertise-item__head {
@@ -167,25 +167,25 @@
    pod paskiem, kiedy jest widoczny. Na desktopie svh = lvh = vh, więc nic się nie zmienia. */
 .agency__stage,
 .mission__pin {
-  height: 100vh;
-  height: 100lvh;
-  padding-bottom: calc(100lvh - 100svh);
+  height: calc(100 * var(--je-vh));
+  height: calc(100 * var(--je-lvh));
+  padding-bottom: calc(100 * var(--je-lvh) - 100 * var(--je-svh));
 }
 
 .agency__intro {
-  bottom: calc(100lvh - 100svh);
+  bottom: calc(100 * var(--je-lvh) - 100 * var(--je-svh));
 }
 
 /* Tor przewijania: ta sama droga co wcześniej (tor − warstwa = 160svh / 140svh), tylko warstwa jest wyższa.
    Koniec animacji liczy JS z tej samej różnicy (main-f4d6cd32.js: end = tor − warstwa). */
 .agency__act {
-  height: 260vh;
-  height: calc(160svh + 100lvh);
+  height: calc(260 * var(--je-vh));
+  height: calc(160 * var(--je-svh) + 100 * var(--je-lvh));
 }
 
 .mission {
-  height: 240vh;
-  height: calc(140svh + 100lvh);
+  height: calc(240 * var(--je-vh));
+  height: calc(140 * var(--je-svh) + 100 * var(--je-lvh));
   background: var(--dark);
 }
 
@@ -202,24 +202,24 @@
     background: linear-gradient(
       180deg,
       var(--cream) 0,
-      color-mix(in srgb, var(--cream) 94%, transparent) 11svh,
-      rgba(210, 207, 199, .72) 26svh,
-      rgba(145, 143, 138, .58) 46svh,
-      rgba(40, 38, 36, .8) 72svh,
-      var(--dark) 100svh
+      color-mix(in srgb, var(--cream) 94%, transparent) calc(11 * var(--je-svh)),
+      rgba(210, 207, 199, .72) calc(26 * var(--je-svh)),
+      rgba(145, 143, 138, .58) calc(46 * var(--je-svh)),
+      rgba(40, 38, 36, .8) calc(72 * var(--je-svh)),
+      var(--dark) calc(100 * var(--je-svh))
     );
   }
 }
 
 @media (max-width: 620px) {
   .agency__act {
-    height: 220vh;
-    height: calc(120svh + 100lvh);
+    height: calc(260 * var(--je-vh));
+    height: calc(160 * var(--je-svh) + 100 * var(--je-lvh));
   }
 
   .mission {
-    height: 200vh;
-    height: calc(100svh + 100lvh);
+    height: calc(200 * var(--je-vh));
+    height: calc(100 * var(--je-svh) + 100 * var(--je-lvh));
   }
 }
 
@@ -242,13 +242,13 @@ iframe#nl-badge-frame {
 
   .gallery-hero + .projects {
     margin-top: 0;
-    padding-block-start: clamp(8.5rem, 27vw, 11rem);
+    padding-block-start: clamp(8.5rem, calc(27 * var(--je-vw)), 11rem);
   }
 
   /* Lista klientów wchodzi pod odsłonięty tekst, kiedy kurtyna dobiega końca. */
   .agency.has-agency-motion + .clients {
     position: relative;
-    margin-block-start: clamp(-19rem, calc(74svh - 100lvh), 0px);
+    margin-block-start: clamp(-19rem, calc(74 * var(--je-svh) - 100 * var(--je-lvh)), 0px);
   }
 }
 
@@ -362,7 +362,7 @@ iframe#nl-badge-frame {
   }
 
   .site-footer__wordmark {
-    padding-bottom: max(clamp(1.25rem, 3vw, 2.75rem), env(safe-area-inset-bottom, 0px));
+    padding-bottom: max(clamp(1.25rem, calc(3 * var(--je-vw)), 2.75rem), env(safe-area-inset-bottom, 0px));
   }
 }
 
@@ -452,27 +452,66 @@ iframe#nl-badge-frame {
   min-width: 0;
 }
 
-/* [Ziarno na telefonie] Szum z filtra SVG przeglądarka liczy na procesorze od nowa przy każdej zmianie wysokości okna,
-   a chowający się pasek Safari zmienia ją co klatkę — stąd zacięcie przy pierwszym przewinięciu.
-   Na dotyku to samo ziarno jest gotowym kaflem, a warstwa ma stałą wysokość, więc nie ma czego przeliczać. */
+/* [Ziarno] Szum z filtra SVG przeglądarka liczy na procesorze, także od nowa przy zmianie rozmiaru okna
+   (na telefonie co klatkę, gdy chowa się pasek przeglądarki). To samo ziarno jest więc gotowym kaflem,
+   a na dotyku warstwa ma stałą wysokość, więc nie ma czego przeliczać. */
+.grain {
+  background-image: url("/assets/grain-a298e8e36e.webp");
+  background-size: calc(50 * var(--je-vmin)) calc(50 * var(--je-vmin));
+  transform: translateZ(0);
+}
+
 @media (hover: none) and (pointer: coarse) {
   .grain {
     bottom: auto;
-    height: 100vh;
-    height: 100lvh;
+    height: calc(100 * var(--je-lvh));
     background-image: url("/assets/grain-6a79d1c0e0.webp");
-    background-size: 50vmin 50vmin;
-    transform: translateZ(0);
   }
 }
 
-/* [Przejście hero → „Po co ci agencja…” na telefonie] Tło, oba napisy, logo nagłówka i kreska mają własne warstwy:
+/* [Przejście hero → „Po co ci agencja…”] Tło, oba napisy, logo nagłówka i kreska mają własne warstwy:
    przy przewijaniu są tylko przesuwane, a nie malowane od nowa w każdej klatce. */
-@media (hover: none) and (pointer: coarse) {
-  .agency__media-inner,
-  .agency__edge,
-  .agency__layer--dark { will-change: transform; }
-  .agency__headline { will-change: transform, opacity; }
-  .agency__intro,
-  .site-header__logo img { will-change: opacity; }
+.agency__media-inner,
+.agency__edge,
+.agency__layer--dark,
+.mission__bg::after { will-change: transform; }
+.agency__headline { will-change: transform, opacity; }
+.agency__intro,
+.site-header__logo img { will-change: opacity; }
+
+/* [Rozmycie nagłówka] Pierwsze użycie rozmycia zatrzymywało obraz na ok. 0,15 s, bo karta graficzna dopiero wtedy
+   przygotowuje efekt, a stopniowe narastanie wymagało osobnego efektu na każdy stopień. Rozmycie włącza się więc
+   od razu (płynnie przechodzi tylko kolor), a niewidoczny kafelek przygotowuje je zaraz po wejściu na stronę. */
+.site-header { transition: background .4s var(--ease), color .4s var(--ease); }
+
+.je-blur-warmup {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 9997;
+  height: 74px;
+  opacity: .004;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(14px);
+  backdrop-filter: blur(14px);
+}
+
+/* To samo dla gradientu nad zdjęciem w „Nie boimy się…” (te same kolory co .mission__bg::after). */
+.je-blur-warmup::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: calc(100 * var(--je-svh));
+  background: linear-gradient(
+    180deg,
+    var(--cream) 0,
+    color-mix(in srgb, var(--cream) 94%, transparent) calc(11 * var(--je-svh)),
+    rgba(210, 207, 199, .72) calc(26 * var(--je-svh)),
+    rgba(145, 143, 138, .58) calc(46 * var(--je-svh)),
+    rgba(40, 38, 36, .8) calc(72 * var(--je-svh)),
+    var(--dark) calc(100 * var(--je-svh))
+  );
 }
